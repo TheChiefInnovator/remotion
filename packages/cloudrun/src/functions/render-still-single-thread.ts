@@ -119,12 +119,17 @@ export const renderStillSingleThread = async (
 		const storage = new Storage();
 
 		const publicUpload = body.privacy === 'public' || !body.privacy;
+		const noAclUpload = body.privacy === 'no-acl';
 
 		const uploadedResponse = await storage
 			.bucket(body.outputBucket)
 			.upload(tempFilePath, {
 				destination: `renders/${renderId}/${body.outName ?? 'out.png'}`,
-				predefinedAcl: publicUpload ? 'publicRead' : 'projectPrivate',
+				predefinedAcl: noAclUpload
+					? undefined
+					: publicUpload
+						? 'publicRead'
+						: 'projectPrivate',
 				metadata: getDownloadBehaviorSetting(body.downloadBehavior),
 			});
 
@@ -139,7 +144,11 @@ export const renderStillSingleThread = async (
 			bucketName: body.outputBucket,
 			renderId,
 			type: 'success',
-			privacy: publicUpload ? 'public-read' : 'project-private',
+			privacy: noAclUpload
+				? 'no-acl'
+				: publicUpload
+					? 'public-read'
+					: 'project-private',
 		};
 
 		RenderInternals.Log.info(
@@ -160,6 +169,7 @@ export const renderStillSingleThread = async (
 				type: 'renderer',
 			},
 			publicUpload: body.privacy === 'public' || !body.privacy,
+			noAclUpload: body.privacy === 'no-acl',
 		});
 
 		throw err;

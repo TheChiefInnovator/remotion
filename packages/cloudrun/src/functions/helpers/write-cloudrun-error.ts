@@ -13,11 +13,13 @@ export const writeCloudrunError = async ({
 	renderId,
 	errorInfo,
 	publicUpload,
+	noAclUpload,
 }: {
 	bucketName: string;
 	renderId: string;
 	errorInfo: CloudrunErrorInfo;
 	publicUpload: boolean;
+	noAclUpload: boolean;
 }) => {
 	const storage = new Storage();
 
@@ -27,6 +29,10 @@ export const writeCloudrunError = async ({
 
 	await storage.bucket(bucketName).upload(tempFilePath, {
 		destination: `renders/${renderId}/error.txt`,
-		predefinedAcl: publicUpload ? 'publicRead' : 'projectPrivate',
+		predefinedAcl: noAclUpload
+			? undefined
+			: publicUpload
+				? 'publicRead'
+				: 'projectPrivate',
 	});
 };
