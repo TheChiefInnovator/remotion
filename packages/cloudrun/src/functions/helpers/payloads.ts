@@ -144,7 +144,7 @@ const renderStillOnCloudrunResponsePayload = z.object({
 	size: z.number(),
 	bucketName: z.string(),
 	renderId: z.string(),
-	privacy: z.enum(['public-read', 'project-private']),
+	privacy: z.enum(['public-read', 'project-private', 'no-acl']),
 });
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -155,7 +155,7 @@ const renderMediaOnCloudrunResponsePayload = z.object({
 	size: z.number(),
 	bucketName: z.string(),
 	renderId: z.string(),
-	privacy: z.enum(['public-read', 'project-private']),
+	privacy: z.enum(['public-read', 'project-private', 'no-acl']),
 });
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

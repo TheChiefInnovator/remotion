@@ -99,9 +99,13 @@ export const uploadDir = async ({
 					cloudStorageClient
 						.bucket(bucket)
 						.file(destination)
-						.createWriteStream({
-							public: privacy === 'public',
-						}),
+						.createWriteStream(
+							privacy === 'no-acl'
+								? {}
+								: {
+										public: privacy === 'public',
+									},
+						),
 				)
 				.on('error', (error) => reject(error))
 				.on('progress', (p) => {
